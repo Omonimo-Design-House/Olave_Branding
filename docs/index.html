@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olavé — Branding Deck · Omónimo Design House</title>
+<meta name="description" content="Branding de Olavé, por Omónimo Design House.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Olavé — Branding Deck">
+<meta property="og:description" content="Branding de Olavé, por Omónimo Design House.">
+<meta property="og:image" content="img/01.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --ui: rgba(243,244,237,.78); --ui-dim: rgba(243,244,237,.38); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #000; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body { font: 400 12px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ui); -webkit-font-smoothing: antialiased; }
+  .s { height: 100vh; height: 100svh; display: grid; place-items: center; scroll-snap-align: center; scroll-snap-stop: always; }
+  .slide { position: relative; width: min(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+  .slide img, .slide video.full, .slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+  .slide video { position: absolute; object-fit: cover; opacity: 0; transition: opacity .4s; }
+  .slide video.on { opacity: 1; }
+  .slide iframe { background: #f3f4ed; }
+
+  header { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; z-index: 5; pointer-events: none; mix-blend-mode: difference; color: #f3f4ed; transition: opacity .5s; }
+  header > * { pointer-events: auto; }
+  header .brand b { font-weight: 600; }
+  header .right { display: flex; gap: 22px; align-items: center; }
+  header button { all: unset; cursor: pointer; letter-spacing: inherit; }
+  header button:hover { opacity: .6; }
+  .count { font-variant-numeric: tabular-nums; }
+  body.idle header { opacity: 0; }
+  .bar { position: fixed; left: 0; bottom: 0; height: 2px; background: #f3f4ed; mix-blend-mode: difference; width: 0; z-index: 5; transition: width .35s ease; }
+
+  .grid { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.94); overflow-y: auto; padding: 72px 22px 40px; display: none; }
+  .grid.open { display: block; }
+  .grid .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; max-width: 1600px; margin: 0 auto; }
+  .th { display: block; color: var(--ui-dim); text-decoration: none; }
+  .th img { width: 100%; height: auto; display: block; aspect-ratio: 16/9; background: #111; outline: 1px solid rgba(255,255,255,.06); }
+  .th span { display: block; margin-top: 6px; font-size: 11px; }
+  .th:hover span, .th.cur span { color: var(--ui); }
+  .th.cur img { outline: 1px solid var(--ui); }
+  .grid .close { position: fixed; top: 18px; right: 22px; }
+  .grid .close button { all: unset; cursor: pointer; color: var(--ui); }
+  footer.legal { text-align: center; padding: 28px 0 40px; color: var(--ui-dim); font-size: 10px; scroll-snap-align: end; }
+  @media (max-width: 700px) { #fs { display: none; } header { padding: 12px 14px; font-size: 10px; } header .right { gap: 14px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Olavé</b> — Branding</div>
+  <div class="right">
+    <span class="count"><span id="cur">01</span> / 83</span>
+    <button id="openGrid" aria-label="Ver todas las láminas">Índice</button>
+    <button id="fs" aria-label="Pantalla completa">Pantalla completa</button>
+  </div>
+</header>
+<main>
+<section class="s" id="01"><div class="slide"><img src="img/01.webp" alt="Portada" width="1920" height="1080" loading="eager" decoding="async"></div></section>
+<section class="s" id="02"><div class="slide"><img src="img/02.webp" alt="Intro 01 · Cuándo fue la última vez que hiciste alg" width="1920" height="1080" loading="eager" decoding="async"></div></section>
+<section class="s" id="03"><div class="slide"><img src="img/03.webp" alt="Intro 02 · Algo que no sirviera para nada" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="04"><div class="slide"><img src="img/04.webp" alt="Intro 03 · Piénsalo Cuesta encontrarlo" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="05"><div class="slide"><img src="img/05.webp" alt="Intro 04 · Nos enseñaron que todo tiene que tener u" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="06"><div class="slide"><img src="img/06.webp" alt="Intro 05 · Comemos bien por la salud Dormimos tempr" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="07"><div class="slide"><img src="img/07.webp" alt="Intro 05 · Comemos bien por la salud Dormimos tempr" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="08"><div class="slide"><img src="img/08.webp" alt="Intro 06 · Pero pregúntale a cualquiera por lo mejo" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="09"><div class="slide"><img src="img/09.webp" alt="Intro 07 · Te va a hablar del postre que no debía p" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="10"><div class="slide"><img src="img/10.webp" alt="Intro 08 · O de la segunda copa de vino un miércole" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="11"><div class="slide"><img src="img/11.webp" alt="Intro 09 · Nada de eso hacía falta" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="12"><div class="slide"><img src="img/12.webp" alt="Intro 09 · Nada de eso hacía falta" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="13"><div class="slide"><img src="img/13.webp" alt="Intro 10 · Voltaire lo dijo hace casi trescientos a" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="14"><div class="slide"><img src="img/14.webp" alt="Intro 10 · Voltaire lo dijo hace casi trescientos a" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="15"><div class="slide"><img src="img/15.webp" alt="Intro 11 · Ahora, hay un gusto de esos que tenemos" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="16"><div class="slide"><img src="img/16.webp" alt="Intro 11 · Ahora, hay un gusto de esos que tenemos" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="17"><div class="slide"><img src="img/17.webp" alt="Intro 12 · Y casi todas las noches se lo regalamos" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="18"><div class="slide"><img src="img/18.webp" alt="Intro 13 · Es el único rato en que nadie te está vi" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="19"><div class="slide"><img src="img/19.webp" alt="Intro 15 · Y si fuera lo que más esperas desde que" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="20"><div class="slide"><img src="img/20.webp" alt="Concepto · Lo mejor, para el final" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="21"><div class="slide"><img src="img/21.webp" alt="Pilares de marca" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="22"><div class="slide"><img src="img/22.webp" alt="Preguntas fundacionales" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="23"><div class="slide"><img src="img/23.webp" alt="Perfil del cliente" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="24"><div class="slide"><img src="img/24.webp" alt="Transición · Si Olavé es el gusto que se deja para" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="25"><div class="slide"><img src="img/25.webp" alt="Transición · su imagen tiene que verse como lo que" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="26"><div class="slide"><img src="img/26.webp" alt="Transición · El postre" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="27"><div class="slide"><img src="img/27.webp" alt="Concepto gráfico · Belle Époque" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="28"><div class="slide"><img src="img/28.webp" alt="Transición · Antes de presentarles la marca" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="29"><div class="slide"><img src="img/29.webp" alt="Transición · Queremos dejarles algo claro" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="30"><div class="slide"><img src="img/30.webp" alt="Transición · Queremos que esto sea lo que más se an" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="31"><div class="slide"><img src="img/31.webp" alt="Transición · Y que valga la pena haberlo dejado par" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="32"><div class="slide"><img src="img/32.webp" alt="Video del logo" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/logo-respiracion.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="33"><div class="slide"><img src="img/33.webp" alt="Logo principal · Sábana" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="34"><div class="slide"><img src="img/34.webp" alt="Logo principal · Medianoche" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="35"><div class="slide"><img src="img/35.webp" alt="Logo principal · Macarrón" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="36"><div class="slide"><img src="img/36.webp" alt="Logo principal · Lino" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="37"><div class="slide"><img src="img/37.webp" alt="Logo principal · Azul Menta" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="38"><div class="slide"><img src="img/38.webp" alt="Logo principal · Foto" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="39"><div class="slide"><img src="img/39.webp" alt="Logo principal · Noche" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/logo-evolucion.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="40"><div class="slide"><img src="img/40.webp" alt="Logo principal · Explicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="41"><div class="slide"><img src="img/41.webp" alt="Wordmark · Positivo y negativo" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="42"><div class="slide"><img src="img/42.webp" alt="Wordmark · Foto" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="43"><div class="slide"><img src="img/43.webp" alt="Wordmark · Foto" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/monograma.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="44"><div class="slide"><img src="img/44.webp" alt="Isotipo · Explicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="45"><div class="slide"><img src="img/45.webp" alt="Isotipo · Positivo y negativo" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="46"><div class="slide"><img src="img/46.webp" alt="Monograma · Foto" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="47"><div class="slide"><img src="img/47.webp" alt="Emblemas · Positivo y negativo" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="48"><div class="slide"><img src="img/48.webp" alt="Emblemas · Foto" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="49"><div class="slide"><img src="img/49.webp" alt="Emblemas · Explicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="50"><div class="slide"><img src="img/50.webp" alt="Aplicación · Foil dorado" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="51"><div class="slide"><img src="img/51.webp" alt="Aplicación · Bajo relieve en papel crema" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="52"><div class="slide"><img src="img/52.webp" alt="Aplicación · Impresión en papel blanco" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="53"><div class="slide"><img src="img/53.webp" alt="Aplicación · Relieve en papel negro" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="54"><div class="slide"><img src="img/54.webp" alt="Aplicación · Tarjeta" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="55"><div class="slide"><img src="img/55.webp" alt="Aplicación · Vinilo en ventana" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="56"><div class="slide"><img src="img/56.webp" alt="Aplicación · Vinilo en ventana" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="57"><div class="slide"><img src="img/57.webp" alt="Aplicación · Bordado en saco" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="58"><div class="slide"><img src="img/58.webp" alt="Aplicación · Etiqueta tejida" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="59"><div class="slide"><img src="img/59.webp" alt="Aplicación · Sello en papel negro" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="60"><div class="slide"><img src="img/60.webp" alt="Aplicación · Aviso colgante" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="61"><div class="slide"><img src="img/61.webp" alt="Aplicación · Cinta" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="62"><div class="slide"><img src="img/62.webp" alt="Aplicación · Relieve en papel blanco" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="63"><div class="slide"><img src="img/63.webp" alt="Aplicación · Letras en fachada" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="64"><div class="slide"><img src="img/64.webp" alt="Aplicación · Perfil de Instagram" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="65"><div class="slide"><img src="img/65.webp" alt="Aplicación · Favicon" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="66"><div class="slide"><img src="img/66.webp" alt="Aplicación · Posts" width="1920" height="1080" loading="lazy" decoding="async"><video style="left:52.6042%;top:12.9630%;width:36.2500%;height:74.0741%" data-src="video/posts.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="67"><div class="slide"><img src="img/67.webp" alt="Aplicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="68"><div class="slide"><img src="img/68.webp" alt="Aplicación" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/historias.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="69"><div class="slide"><img src="img/69.webp" alt="Aplicación · Página web" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="70"><div class="slide"><img src="img/70.webp" alt="Aplicación · Página de proyectos" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="71"><div class="slide"><img src="img/71.webp" alt="Paleta de color" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/paleta.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="72"><div class="slide"><img src="img/72.webp" alt="Aplicación · Libro de colección" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="73"><div class="slide"><img src="img/73.webp" alt="Aplicación · Invitación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="74"><div class="slide"><img src="img/74.webp" alt="Aplicación · Poster" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="75"><div class="slide"><img src="img/75.webp" alt="Aplicación · Poster" width="1920" height="1080" loading="lazy" decoding="async"><video class="full" data-src="video/pesos.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="76"><div class="slide"><img src="img/76.webp" alt="Tipografía" width="1920" height="1080" loading="lazy" decoding="async"><iframe data-src="muestrario.html" title="Muestrario tipográfico interactivo"></iframe></div></section>
+<section class="s" id="77"><div class="slide"><img src="img/77.webp" alt="Aplicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="78"><div class="slide"><img src="img/78.webp" alt="Aplicación · Posters" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="79"><div class="slide"><img src="img/79.webp" alt="Aplicación · Poster" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="80"><div class="slide"><img src="img/80.webp" alt="Aplicación" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="81"><div class="slide"><img src="img/81.webp" alt="Aplicación · Totebag" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="82"><div class="slide"><img src="img/82.webp" alt="Aviso legal" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+<section class="s" id="83"><div class="slide"><img src="img/83.webp" alt="Contraportada" width="1920" height="1080" loading="lazy" decoding="async"></div></section>
+</main>
+<footer class="legal">Omónimo Design House®</footer>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid" role="dialog" aria-label="Índice de láminas">
+  <div class="close"><button id="closeGrid">Cerrar</button></div>
+  <div class="wrap">
+<a href="#01" class="th"><img src="img/t01.webp" alt="" loading="lazy" width="480" height="270"><span>01</span></a>
+<a href="#02" class="th"><img src="img/t02.webp" alt="" loading="lazy" width="480" height="270"><span>02</span></a>
+<a href="#03" class="th"><img src="img/t03.webp" alt="" loading="lazy" width="480" height="270"><span>03</span></a>
+<a href="#04" class="th"><img src="img/t04.webp" alt="" loading="lazy" width="480" height="270"><span>04</span></a>
+<a href="#05" class="th"><img src="img/t05.webp" alt="" loading="lazy" width="480" height="270"><span>05</span></a>
+<a href="#06" class="th"><img src="img/t06.webp" alt="" loading="lazy" width="480" height="270"><span>06</span></a>
+<a href="#07" class="th"><img src="img/t07.webp" alt="" loading="lazy" width="480" height="270"><span>07</span></a>
+<a href="#08" class="th"><img src="img/t08.webp" alt="" loading="lazy" width="480" height="270"><span>08</span></a>
+<a href="#09" class="th"><img src="img/t09.webp" alt="" loading="lazy" width="480" height="270"><span>09</span></a>
+<a href="#10" class="th"><img src="img/t10.webp" alt="" loading="lazy" width="480" height="270"><span>10</span></a>
+<a href="#11" class="th"><img src="img/t11.webp" alt="" loading="lazy" width="480" height="270"><span>11</span></a>
+<a href="#12" class="th"><img src="img/t12.webp" alt="" loading="lazy" width="480" height="270"><span>12</span></a>
+<a href="#13" class="th"><img src="img/t13.webp" alt="" loading="lazy" width="480" height="270"><span>13</span></a>
+<a href="#14" class="th"><img src="img/t14.webp" alt="" loading="lazy" width="480" height="270"><span>14</span></a>
+<a href="#15" class="th"><img src="img/t15.webp" alt="" loading="lazy" width="480" height="270"><span>15</span></a>
+<a href="#16" class="th"><img src="img/t16.webp" alt="" loading="lazy" width="480" height="270"><span>16</span></a>
+<a href="#17" class="th"><img src="img/t17.webp" alt="" loading="lazy" width="480" height="270"><span>17</span></a>
+<a href="#18" class="th"><img src="img/t18.webp" alt="" loading="lazy" width="480" height="270"><span>18</span></a>
+<a href="#19" class="th"><img src="img/t19.webp" alt="" loading="lazy" width="480" height="270"><span>19</span></a>
+<a href="#20" class="th"><img src="img/t20.webp" alt="" loading="lazy" width="480" height="270"><span>20</span></a>
+<a href="#21" class="th"><img src="img/t21.webp" alt="" loading="lazy" width="480" height="270"><span>21</span></a>
+<a href="#22" class="th"><img src="img/t22.webp" alt="" loading="lazy" width="480" height="270"><span>22</span></a>
+<a href="#23" class="th"><img src="img/t23.webp" alt="" loading="lazy" width="480" height="270"><span>23</span></a>
+<a href="#24" class="th"><img src="img/t24.webp" alt="" loading="lazy" width="480" height="270"><span>24</span></a>
+<a href="#25" class="th"><img src="img/t25.webp" alt="" loading="lazy" width="480" height="270"><span>25</span></a>
+<a href="#26" class="th"><img src="img/t26.webp" alt="" loading="lazy" width="480" height="270"><span>26</span></a>
+<a href="#27" class="th"><img src="img/t27.webp" alt="" loading="lazy" width="480" height="270"><span>27</span></a>
+<a href="#28" class="th"><img src="img/t28.webp" alt="" loading="lazy" width="480" height="270"><span>28</span></a>
+<a href="#29" class="th"><img src="img/t29.webp" alt="" loading="lazy" width="480" height="270"><span>29</span></a>
+<a href="#30" class="th"><img src="img/t30.webp" alt="" loading="lazy" width="480" height="270"><span>30</span></a>
+<a href="#31" class="th"><img src="img/t31.webp" alt="" loading="lazy" width="480" height="270"><span>31</span></a>
+<a href="#32" class="th"><img src="img/t32.webp" alt="" loading="lazy" width="480" height="270"><span>32</span></a>
+<a href="#33" class="th"><img src="img/t33.webp" alt="" loading="lazy" width="480" height="270"><span>33</span></a>
+<a href="#34" class="th"><img src="img/t34.webp" alt="" loading="lazy" width="480" height="270"><span>34</span></a>
+<a href="#35" class="th"><img src="img/t35.webp" alt="" loading="lazy" width="480" height="270"><span>35</span></a>
+<a href="#36" class="th"><img src="img/t36.webp" alt="" loading="lazy" width="480" height="270"><span>36</span></a>
+<a href="#37" class="th"><img src="img/t37.webp" alt="" loading="lazy" width="480" height="270"><span>37</span></a>
+<a href="#38" class="th"><img src="img/t38.webp" alt="" loading="lazy" width="480" height="270"><span>38</span></a>
+<a href="#39" class="th"><img src="img/t39.webp" alt="" loading="lazy" width="480" height="270"><span>39</span></a>
+<a href="#40" class="th"><img src="img/t40.webp" alt="" loading="lazy" width="480" height="270"><span>40</span></a>
+<a href="#41" class="th"><img src="img/t41.webp" alt="" loading="lazy" width="480" height="270"><span>41</span></a>
+<a href="#42" class="th"><img src="img/t42.webp" alt="" loading="lazy" width="480" height="270"><span>42</span></a>
+<a href="#43" class="th"><img src="img/t43.webp" alt="" loading="lazy" width="480" height="270"><span>43</span></a>
+<a href="#44" class="th"><img src="img/t44.webp" alt="" loading="lazy" width="480" height="270"><span>44</span></a>
+<a href="#45" class="th"><img src="img/t45.webp" alt="" loading="lazy" width="480" height="270"><span>45</span></a>
+<a href="#46" class="th"><img src="img/t46.webp" alt="" loading="lazy" width="480" height="270"><span>46</span></a>
+<a href="#47" class="th"><img src="img/t47.webp" alt="" loading="lazy" width="480" height="270"><span>47</span></a>
+<a href="#48" class="th"><img src="img/t48.webp" alt="" loading="lazy" width="480" height="270"><span>48</span></a>
+<a href="#49" class="th"><img src="img/t49.webp" alt="" loading="lazy" width="480" height="270"><span>49</span></a>
+<a href="#50" class="th"><img src="img/t50.webp" alt="" loading="lazy" width="480" height="270"><span>50</span></a>
+<a href="#51" class="th"><img src="img/t51.webp" alt="" loading="lazy" width="480" height="270"><span>51</span></a>
+<a href="#52" class="th"><img src="img/t52.webp" alt="" loading="lazy" width="480" height="270"><span>52</span></a>
+<a href="#53" class="th"><img src="img/t53.webp" alt="" loading="lazy" width="480" height="270"><span>53</span></a>
+<a href="#54" class="th"><img src="img/t54.webp" alt="" loading="lazy" width="480" height="270"><span>54</span></a>
+<a href="#55" class="th"><img src="img/t55.webp" alt="" loading="lazy" width="480" height="270"><span>55</span></a>
+<a href="#56" class="th"><img src="img/t56.webp" alt="" loading="lazy" width="480" height="270"><span>56</span></a>
+<a href="#57" class="th"><img src="img/t57.webp" alt="" loading="lazy" width="480" height="270"><span>57</span></a>
+<a href="#58" class="th"><img src="img/t58.webp" alt="" loading="lazy" width="480" height="270"><span>58</span></a>
+<a href="#59" class="th"><img src="img/t59.webp" alt="" loading="lazy" width="480" height="270"><span>59</span></a>
+<a href="#60" class="th"><img src="img/t60.webp" alt="" loading="lazy" width="480" height="270"><span>60</span></a>
+<a href="#61" class="th"><img src="img/t61.webp" alt="" loading="lazy" width="480" height="270"><span>61</span></a>
+<a href="#62" class="th"><img src="img/t62.webp" alt="" loading="lazy" width="480" height="270"><span>62</span></a>
+<a href="#63" class="th"><img src="img/t63.webp" alt="" loading="lazy" width="480" height="270"><span>63</span></a>
+<a href="#64" class="th"><img src="img/t64.webp" alt="" loading="lazy" width="480" height="270"><span>64</span></a>
+<a href="#65" class="th"><img src="img/t65.webp" alt="" loading="lazy" width="480" height="270"><span>65</span></a>
+<a href="#66" class="th"><img src="img/t66.webp" alt="" loading="lazy" width="480" height="270"><span>66</span></a>
+<a href="#67" class="th"><img src="img/t67.webp" alt="" loading="lazy" width="480" height="270"><span>67</span></a>
+<a href="#68" class="th"><img src="img/t68.webp" alt="" loading="lazy" width="480" height="270"><span>68</span></a>
+<a href="#69" class="th"><img src="img/t69.webp" alt="" loading="lazy" width="480" height="270"><span>69</span></a>
+<a href="#70" class="th"><img src="img/t70.webp" alt="" loading="lazy" width="480" height="270"><span>70</span></a>
+<a href="#71" class="th"><img src="img/t71.webp" alt="" loading="lazy" width="480" height="270"><span>71</span></a>
+<a href="#72" class="th"><img src="img/t72.webp" alt="" loading="lazy" width="480" height="270"><span>72</span></a>
+<a href="#73" class="th"><img src="img/t73.webp" alt="" loading="lazy" width="480" height="270"><span>73</span></a>
+<a href="#74" class="th"><img src="img/t74.webp" alt="" loading="lazy" width="480" height="270"><span>74</span></a>
+<a href="#75" class="th"><img src="img/t75.webp" alt="" loading="lazy" width="480" height="270"><span>75</span></a>
+<a href="#76" class="th"><img src="img/t76.webp" alt="" loading="lazy" width="480" height="270"><span>76</span></a>
+<a href="#77" class="th"><img src="img/t77.webp" alt="" loading="lazy" width="480" height="270"><span>77</span></a>
+<a href="#78" class="th"><img src="img/t78.webp" alt="" loading="lazy" width="480" height="270"><span>78</span></a>
+<a href="#79" class="th"><img src="img/t79.webp" alt="" loading="lazy" width="480" height="270"><span>79</span></a>
+<a href="#80" class="th"><img src="img/t80.webp" alt="" loading="lazy" width="480" height="270"><span>80</span></a>
+<a href="#81" class="th"><img src="img/t81.webp" alt="" loading="lazy" width="480" height="270"><span>81</span></a>
+<a href="#82" class="th"><img src="img/t82.webp" alt="" loading="lazy" width="480" height="270"><span>82</span></a>
+<a href="#83" class="th"><img src="img/t83.webp" alt="" loading="lazy" width="480" height="270"><span>83</span></a>
+  </div>
+</div>
+<script>
+(() => {
+  const secs = [...document.querySelectorAll('.s')];
+  const N = secs.length, cur = document.getElementById('cur'), bar = document.getElementById('bar');
+  const grid = document.getElementById('grid'), ths = [...grid.querySelectorAll('.th')];
+  let idx = 0;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  // Lazy media: load videos / the interactive layer when a slide gets close, play only when visible.
+  const load = s => s.querySelectorAll('[data-src]').forEach(el => {
+    el.src = el.dataset.src; el.removeAttribute('data-src');
+    if (el.tagName === 'VIDEO') el.addEventListener('playing', () => el.classList.add('on'), { once: true });
+  });
+  const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load(e.target)), { rootMargin: '150% 0px' });
+  const vis = new IntersectionObserver(es => es.forEach(e => {
+    e.target.querySelectorAll('video').forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause());
+    if (e.isIntersecting && e.intersectionRatio > .55) setCur(secs.indexOf(e.target));
+  }), { threshold: [0, .55] });
+  secs.forEach(s => { near.observe(s); vis.observe(s); });
+
+  function setCur(i) {
+    idx = i; const n = String(i + 1).padStart(2, '0');
+    cur.textContent = n; bar.style.width = ((i + 1) / N * 100) + '%';
+    history.replaceState(null, '', '#' + n);
+    ths.forEach((t, k) => t.classList.toggle('cur', k === i));
+  }
+  const go = i => secs[Math.max(0, Math.min(N - 1, i))].scrollIntoView({ behavior: 'smooth' });
+
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('iframe')) return;
+    if (grid.classList.contains('open')) { if (e.key === 'Escape') toggleGrid(false); return; }
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(idx + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(N - 1); }
+    else if (k === 'g' || k === 'i') toggleGrid(true);
+    else if (k === 'f') toggleFs();
+  });
+
+  function toggleGrid(open) {
+    grid.classList.toggle('open', open);
+    if (open) { const c = ths[idx]; c && c.scrollIntoView({ block: 'center' }); }
+  }
+  document.getElementById('openGrid').onclick = () => toggleGrid(true);
+  document.getElementById('closeGrid').onclick = () => toggleGrid(false);
+  ths.forEach((t, k) => t.onclick = e => { e.preventDefault(); toggleGrid(false); secs[k].scrollIntoView(); });
+
+  const fsBtn = document.getElementById('fs');
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  if (!document.documentElement.requestFullscreen) fsBtn.remove(); else fsBtn.onclick = toggleFs;
+
+  // Hide the UI while presenting; show it again on mouse move.
+  let t; const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  addEventListener('mousemove', wake); wake();
+
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N && n - 1 !== idx) secs[n - 1].scrollIntoView(); });
+  const h = parseInt(location.hash.slice(1), 10);
+  if (h > 1 && h <= N) { secs[h - 1].scrollIntoView({ behavior: 'instant' }); }
+  setCur(h > 0 && h <= N ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
