@@ -7,6 +7,7 @@ full = {'8:330': 'logo-respiracion', '4053:447': 'logo-evolucion', '6162:411': '
 # Video dentro de un rectángulo: (archivo, x, y, w, h) en px del frame 1920x1080
 partial = {'34:6660': ('posts', 1010, 140, 696, 800)}
 code = {'22:6487': 'muestrario.html'}  # capa de código interactiva
+sound = {'8:330'}  # videos con pista de audio: se muestra un botón para activar el sonido
 title = lambda n: re.sub(r'^\d+\s*—\s*', '', n).replace('(pendiente)', '').strip()
 secs, thumbs = [], []
 for i, s in enumerate(order, 1):
@@ -16,6 +17,10 @@ for i, s in enumerate(order, 1):
              f'alt="{t}" width="3840" height="2160" loading="{"eager" if i <= 2 else "lazy"}" decoding="async">')
     if s['id'] in full:
         inner += f'<video class="full" data-src="video/{full[s["id"]]}.mp4" muted loop playsinline preload="none"></video>'
+    if s['id'] in sound:
+        inner += ('<button class="snd" type="button" aria-pressed="false" aria-label="Activar sonido">'
+                  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg>'
+                  '<span>Activar sonido</span></button>')
     if s['id'] in partial:
         v, x, y, w, h = partial[s['id']]
         inner += f'<video style="left:{x/19.2:.4f}%;top:{y/10.8:.4f}%;width:{w/19.2:.4f}%;height:{h/10.8:.4f}%" data-src="video/{v}.mp4" muted loop playsinline preload="none"></video>'
