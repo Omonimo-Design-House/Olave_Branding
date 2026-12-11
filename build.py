@@ -11,7 +11,9 @@ title = lambda n: re.sub(r'^\d+\s*—\s*', '', n).replace('(pendiente)', '').str
 secs, thumbs = [], []
 for i, s in enumerate(order, 1):
     nn = f'{i:02d}'; t = title(s['name']).replace('"', '&quot;')
-    inner = f'<img src="img/{nn}.webp" alt="{t}" width="1920" height="1080" loading="{"eager" if i <= 2 else "lazy"}" decoding="async">'
+    # 3840 px para pantallas retina; 1920 px (-m) para móvil y pantallas normales
+    inner = (f'<img src="img/{nn}.webp" srcset="img/{nn}-m.webp 1920w, img/{nn}.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" '
+             f'alt="{t}" width="3840" height="2160" loading="{"eager" if i <= 2 else "lazy"}" decoding="async">')
     if s['id'] in full:
         inner += f'<video class="full" data-src="video/{full[s["id"]]}.mp4" muted loop playsinline preload="none"></video>'
     if s['id'] in partial:
