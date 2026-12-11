@@ -22,6 +22,16 @@
   .slide video { position: absolute; object-fit: cover; opacity: 0; transition: opacity .4s; }
   .slide video.on { opacity: 1; }
   .slide iframe { background: #f3f4ed; }
+  .snd { all: unset; position: absolute; right: 2.2%; bottom: 3.6%; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 11px 18px 11px 14px; border-radius: 999px; background: rgba(0,27,88,.86); color: #f3f4ed; font-size: 11px; letter-spacing: .2em; cursor: pointer; -webkit-tap-highlight-color: transparent; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .3s, transform .3s; animation: sndPulse 2.4s ease-in-out 3; }
+  .snd:hover { background: rgba(0,27,88,1); }
+  .snd:active { transform: scale(.96); }
+  .snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .snd svg path:first-child { fill: currentColor; stroke: none; }
+  .snd .w { display: none; }
+  .snd[aria-pressed="true"] .w { display: block; }
+  .snd[aria-pressed="true"] .x { display: none; }
+  @keyframes sndPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(243,244,237,.45); } 50% { box-shadow: 0 0 0 10px rgba(243,244,237,0); } }
+  @media (max-width: 700px) { .snd { padding: 8px 13px 8px 10px; font-size: 9px; gap: 7px; } .snd svg { width: 15px; height: 15px; } }
 
   header { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; z-index: 5; pointer-events: none; mix-blend-mode: difference; color: #f3f4ed; transition: opacity .5s; }
   header > * { pointer-events: auto; }
@@ -106,7 +116,7 @@
 <section class="s" id="29"><div class="slide"><img src="img/29.webp" srcset="img/29-m.webp 1920w, img/29.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Transición · Queremos dejarles algo claro" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
 <section class="s" id="30"><div class="slide"><img src="img/30.webp" srcset="img/30-m.webp 1920w, img/30.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Transición · Queremos que esto sea lo que más se an" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
 <section class="s" id="31"><div class="slide"><img src="img/31.webp" srcset="img/31-m.webp 1920w, img/31.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Transición · Y que valga la pena haberlo dejado par" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
-<section class="s" id="32"><div class="slide"><img src="img/32.webp" srcset="img/32-m.webp 1920w, img/32.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Video del logo" width="3840" height="2160" loading="lazy" decoding="async"><video class="full" data-src="video/logo-respiracion.mp4" muted loop playsinline preload="none"></video></div></section>
+<section class="s" id="32"><div class="slide"><img src="img/32.webp" srcset="img/32-m.webp 1920w, img/32.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Video del logo" width="3840" height="2160" loading="lazy" decoding="async"><video class="full" data-src="video/logo-respiracion.mp4" muted loop playsinline preload="none"></video><button class="snd" type="button" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Activar sonido</span></button></div></section>
 <section class="s" id="33"><div class="slide"><img src="img/33.webp" srcset="img/33-m.webp 1920w, img/33.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Logo principal · Sábana" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
 <section class="s" id="34"><div class="slide"><img src="img/34.webp" srcset="img/34-m.webp 1920w, img/34.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Logo principal · Medianoche" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
 <section class="s" id="35"><div class="slide"><img src="img/35.webp" srcset="img/35-m.webp 1920w, img/35.webp 3840w" sizes="(orientation: portrait) 100vw, min(100vw, 177.78vh)" alt="Logo principal · Macarrón" width="3840" height="2160" loading="lazy" decoding="async"></div></section>
@@ -305,6 +315,22 @@
   // Hide the UI while presenting; show it again on mouse move.
   let t; const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => document.body.classList.add('idle'), 2500); };
   addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true }); wake();
+
+  // Botón de sonido: los videos arrancan en silencio (el navegador lo exige); un toque activa el audio.
+  document.querySelectorAll('.snd').forEach(btn => {
+    const slide = btn.closest('.slide'), v = slide.querySelector('video');
+    const label = btn.querySelector('span');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); v.addEventListener('playing', () => v.classList.add('on'), { once: true }); }
+      const on = v.muted;
+      v.muted = !on;
+      if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+      btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Silenciar' : 'Activar sonido');
+      label.textContent = on ? 'Silenciar' : 'Activar sonido';
+      btn.style.animation = 'none';
+    });
+  });
 
   // La indicación de "scroll down" desaparece en cuanto se baja un poco.
   const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 40);
