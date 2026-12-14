@@ -135,6 +135,7 @@
   const visCmp = new Set();
   const load = s => s.querySelectorAll('[data-src]').forEach(el => {
     el.src = el.dataset.src; el.removeAttribute('data-src');
+    if (el.tagName === 'VIDEO') el.addEventListener('playing', () => el.classList.add('on'), { once: true });
   });
   const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load(e.target)), { rootMargin: '150% 0px' });
   const vis = new IntersectionObserver(es => es.forEach(e => {
