@@ -75,7 +75,7 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hint .line::after { animation: none; transform: none; } .hint { animation: none; } }
   /* Comparar versiones (V1 / V2): solo en las láminas del monograma y el emblema */
   .slide .v2 { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 0 0 100%); transition: clip-path .7s cubic-bezier(.65,0,.35,1); }
-  .slide .v2 img, .slide .v2 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide .v2 img, .slide .v2 video.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   body.m-v2 .v2 { clip-path: inset(0 0 0 0); }
   body.m-cmp .v2 { clip-path: inset(0 0 0 var(--x, 50%)); }
   .slide.drag .v2 { transition: none; }

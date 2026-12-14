@@ -11,7 +11,8 @@ sound = {'8:330'}  # videos con pista de audio: se muestra un botón para activa
 # Versión 2 (página "Olavé — Branding 2" en Figma): solo cambian el monograma y el emblema.
 # Láminas con V2 -> img/NN-v2.webp; se comparan con el deslizador. Videos propios de la V2 por número de lámina.
 v2 = {43, 44, 45, 46, 47, 48, 49, 51, 53, 55, 58, 59, 64, 65, 66, 68, 72, 73, 74, 77, 79, 80, 81}
-v2video = {43: 'monograma-v2'}
+v2video = {43: 'monograma-v2', 68: 'historias-v2'}
+v2partial = {66: ('posts-v2', 1010, 140, 696, 800)}  # mismo recuadro que la V1
 title = lambda n: re.sub(r'^\d+\s*—\s*', '', n).replace('(pendiente)', '').strip()
 secs, thumbs = [], []
 for i, s in enumerate(order, 1):
@@ -36,6 +37,9 @@ for i, s in enumerate(order, 1):
              f'alt="{t} · Versión 2" width="3840" height="2160" loading="lazy" decoding="async">')
         if i in v2video:
             b += f'<video class="full" data-src="video/{v2video[i]}.mp4" muted loop playsinline preload="none"></video>'
+        if i in v2partial:
+            v, x, y, w, h = v2partial[i]
+            b += f'<video style="left:{x/19.2:.4f}%;top:{y/10.8:.4f}%;width:{w/19.2:.4f}%;height:{h/10.8:.4f}%" data-src="video/{v}.mp4" muted loop playsinline preload="none"></video>'
         inner += (f'<div class="v2">{b}</div>'
                   '<span class="tag t1">Versión 1</span><span class="tag t2">Versión 2</span>'
                   '<div class="knob" role="slider" tabindex="0" aria-label="Deslizar para comparar versión 1 y versión 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">'
