@@ -9,3 +9,7 @@ Publicada en https://omonimo-design-house.github.io/Olave_Branding/ (GitHub Page
 - `slides.json` + `template.html` → `python3 build.py` regenera `docs/index.html`.
 
 Navegación: flechas o scroll, `I` abre el índice, `F` pantalla completa, `#NN` en la URL enlaza una lámina.
+
+## Versión 2 (monograma y emblema)
+
+Las láminas del monograma y el emblema (23, de la 43 a la 81) tienen una segunda versión exportada de la página "Olavé — Branding 2" de Figma (`img/NN-v2.webp`, `img/NN-v2-m.webp`). En esas láminas aparece abajo el control "Comparar versiones": Versión 1, Comparar (deslizador entre las dos) y Versión 2. Atajos: `1`, `2` y `c`. La lista está en `v2` dentro de `build.py`; el video propio de la V2 de la lámina 43 es `video/monograma-v2.mp4`.
