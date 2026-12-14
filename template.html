@@ -77,18 +77,6 @@
   .slide .v2 { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 0 0 100%); transition: clip-path .7s cubic-bezier(.65,0,.35,1); }
   .slide .v2 img, .slide .v2 video.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   body.m-v2 .v2 { clip-path: inset(0 0 0 0); }
-  body.m-cmp .v2 { clip-path: inset(0 0 0 var(--x, 50%)); }
-  .slide.drag .v2 { transition: none; }
-  .tag, .knob { position: absolute; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .4s; }
-  body.m-cmp .cmp .tag, body.m-cmp .cmp .knob { opacity: 1; pointer-events: auto; }
-  .tag { bottom: 3.6%; padding: 7px 12px; border-radius: 999px; background: rgba(0,27,88,.82); color: #f3f4ed; font-size: 10px; letter-spacing: .22em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none !important; }
-  .tag.t1 { left: 2.2%; } .tag.t2 { right: 2.2%; }
-  .knob { top: 0; bottom: 0; left: var(--x, 50%); width: 48px; margin-left: -24px; cursor: ew-resize; touch-action: none; outline: none; }
-  .knob::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: #f3f4ed; box-shadow: 0 0 0 .5px rgba(0,0,0,.18), 0 0 12px rgba(0,0,0,.25); }
-  .knob svg { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 12px; border-radius: 50%; background: #f3f4ed; color: #001b58; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 4px 18px rgba(0,0,0,.28); transition: transform .3s; }
-  .knob:hover svg, .slide.drag .knob svg, .knob:focus-visible svg { transform: scale(1.08); }
-  .cmp .slide { cursor: default; }
-  body.m-cmp .cmp .slide { cursor: ew-resize; }
 
   .vs { position: fixed; left: 50%; bottom: 22px; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(0,27,88,.9); color: #f3f4ed; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.3); transform: translate(-50%, 140%); opacity: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s; pointer-events: none; }
   body.oncmp .vs { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
@@ -105,8 +93,6 @@
     .vs { bottom: max(14px, env(safe-area-inset-bottom)); gap: 8px; padding: 4px 4px 4px 12px; }
     .vs .lbl { font-size: 8px; letter-spacing: .18em; }
     .vs button { padding: 8px 11px; font-size: 9px; letter-spacing: .16em; }
-    .tag { padding: 4px 8px; font-size: 7px; letter-spacing: .16em; }
-    .knob svg { width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 8px; }
   }
   @media (max-width: 420px) { .vs .lbl { display: none; } }
   @media (prefers-reduced-motion: reduce) { .slide .v2, .vs, .vs .seg i { transition: none; } .vs.pulse { animation: none; } }
@@ -128,7 +114,7 @@
 <div class="bar" id="bar"></div>
 <div class="vs" id="vs" role="group" aria-label="Comparar versiones del monograma y el emblema">
   <span class="lbl">Comparar versiones</span>
-  <div class="seg"><i></i><button type="button" data-m="v1" aria-pressed="true">Versión 1</button><button type="button" data-m="cmp" aria-pressed="false">Comparar</button><button type="button" data-m="v2" aria-pressed="false">Versión 2</button></div>
+  <div class="seg"><i></i><button type="button" data-m="v1" aria-pressed="true">Versión 1</button><button type="button" data-m="v2" aria-pressed="false">Versión 2</button></div>
 </div>
 <div class="hint" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
 <div class="grid" id="grid" role="dialog" aria-label="Índice de láminas">
@@ -149,7 +135,6 @@
   const visCmp = new Set();
   const load = s => s.querySelectorAll('[data-src]').forEach(el => {
     el.src = el.dataset.src; el.removeAttribute('data-src');
-    if (el.tagName === 'VIDEO') el.addEventListener('playing', () => el.classList.add('on'), { once: true });
   });
   const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load(e.target)), { rootMargin: '150% 0px' });
   const vis = new IntersectionObserver(es => es.forEach(e => {
@@ -160,41 +145,21 @@
   secs.forEach(s => { near.observe(s); vis.observe(s); });
 
 
-  // Comparar versiones: V1, V2 o deslizador entre las dos (afecta a todas las láminas comparables).
+  // Comparar versiones: Versión 1 o Versión 2 (afecta a todas las láminas con V2).
   const vs = document.getElementById('vs'), segI = vs.querySelector('.seg i'), segB = [...vs.querySelectorAll('button')];
   let mode = 'v1', pulsed = false;
   function setMode(m) {
-    mode = m; document.body.classList.remove('m-v1', 'm-v2', 'm-cmp'); document.body.classList.add('m-' + m);
+    mode = m; document.body.classList.remove('m-v1', 'm-v2'); document.body.classList.add('m-' + m);
     segB.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
     const b = segB.find(b => b.dataset.m === m);
     segI.style.width = b.offsetWidth + 'px'; segI.style.transform = `translateX(${b.offsetLeft - 3}px)`;
-    if (m === 'cmp') document.querySelectorAll('.cmp .slide').forEach(sl => setX(sl, 50));
     vs.classList.remove('pulse');
   }
   segB.forEach(b => b.onclick = () => setMode(b.dataset.m));
   addEventListener('resize', () => setMode(mode));
-  function setX(sl, x) {
-    x = Math.max(0, Math.min(100, x)); sl.style.setProperty('--x', x + '%');
-    const k = sl.querySelector('.knob'); k && k.setAttribute('aria-valuenow', Math.round(x));
-  }
-  document.querySelectorAll('.cmp .slide').forEach(sl => {
-    const k = sl.querySelector('.knob');
-    const at = e => { const r = sl.getBoundingClientRect(); setX(sl, (e.clientX - r.left) / r.width * 100); };
-    k.addEventListener('pointerdown', e => { e.preventDefault(); k.setPointerCapture(e.pointerId); sl.classList.add('drag'); at(e); });
-    k.addEventListener('pointermove', e => { if (sl.classList.contains('drag')) at(e); });
-    const end = () => sl.classList.remove('drag');
-    k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end);
-    sl.addEventListener('click', e => { if (mode === 'cmp' && !e.target.closest('.knob')) { at(e); } });
-    k.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault(); e.stopPropagation();
-        const x = parseFloat(sl.style.getPropertyValue('--x')) || 50; setX(sl, x + (e.key === 'ArrowRight' ? 5 : -5));
-      }
-    });
-  });
   addEventListener('keydown', e => {
     if (grid.classList.contains('open') || (e.target.closest && e.target.closest('iframe'))) return;
-    if (e.key === '1') setMode('v1'); else if (e.key === '2') setMode('v2'); else if (e.key === 'c') setMode(mode === 'cmp' ? 'v1' : 'cmp');
+    if (e.key === '1') setMode('v1'); else if (e.key === '2') setMode('v2');
   });
   function updVs() {
     const on = visCmp.size > 0; document.body.classList.toggle('oncmp', on);
